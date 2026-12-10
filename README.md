@@ -1,8 +1,9 @@
 # Instagram Scraper API Examples in Python and Node
 
-Instagram scraper API examples in Python and Node for three Apify actors that turn public Instagram stories, posts and reels into structured JSON. No login, no cookies, no OAuth and no Instagram account of your own, including age-restricted (18+) brand accounts that anonymous viewers cannot see:
+Instagram scraper API examples in Python and Node for four Apify actors that turn public Instagram stories, posts and reels into structured JSON. No login, no cookies, no OAuth and no Instagram account of your own, including age-restricted (18+) brand accounts that anonymous viewers cannot see:
 
 - [Instagram Stories Scraper](https://go.intropix.eu/stories/gh-examples-readme-1): active stories (they expire after 24 hours).
+- [PRO Instagram Stories Scraper](https://go.intropix.eu/stories-pro/gh-examples-readme-11): everything in the stories scraper plus the campaign context: the sponsor brand on a paid partnership, the feed post a story promotes, poll and slider votes, countdowns, the place sticker, highlight titles, Instagram's AI label and the account's type, website and category.
 - [Instagram Posts & Reels Scraper](https://go.intropix.eu/posts/gh-examples-readme-2): posts and reels with likes, comments, real reel view counts and date-range filtering.
 - [PRO Instagram Posts & Reels Scraper](https://go.intropix.eu/posts-pro/gh-examples-readme-3): everything in the standard scraper plus shares, reposts, music, location, tagged accounts, sponsor brands and the account's business profile details.
 
@@ -15,6 +16,9 @@ Every example needs an Apify API token: free account at [apify.com](https://apif
 | [`python/scrape_stories.py`](python/scrape_stories.py) | Scrape active stories for a list of usernames, print results (apify-client) |
 | [`python/stories_to_csv.py`](python/stories_to_csv.py) | Scrape stories and flatten to `stories.csv`, ready for Sheets or Excel |
 | [`node/scrape-stories.mjs`](node/scrape-stories.mjs) | Zero-dependency Node 18+ stories version using the REST API |
+| [`python/scrape_stories_pro.py`](python/scrape_stories_pro.py) | PRO stories: print each story with its sponsor, promoted post, poll and slider votes, place and highlights |
+| [`python/stories_pro_to_csv.py`](python/stories_pro_to_csv.py) | PRO stories: flatten to `stories_pro.csv`, one row per story with the sticker and campaign columns |
+| [`node/scrape-stories-pro.mjs`](node/scrape-stories-pro.mjs) | PRO stories: zero-dependency Node 18+ version using the REST API |
 | [`python/scrape_posts.py`](python/scrape_posts.py) | Scrape posts and reels (optional `SINCE_DATE`/`UNTIL_DATE`), print results |
 | [`python/posts_to_csv.py`](python/posts_to_csv.py) | Scrape posts and flatten to `posts.csv`, carousel slides collapsed to one row |
 | [`node/scrape-posts.mjs`](node/scrape-posts.mjs) | Zero-dependency Node 18+ posts version using the REST API |
@@ -35,6 +39,11 @@ pip install -r python/requirements.txt
 python python/scrape_stories.py natgeo nasa
 node node/scrape-stories.mjs natgeo
 
+# PRO stories
+python python/scrape_stories_pro.py adidas eater
+MAX_RESULTS=20 python python/stories_pro_to_csv.py adidas gymshark zara
+node node/scrape-stories-pro.mjs adidas
+
 # Posts and reels
 python python/scrape_posts.py natgeo
 SINCE_DATE=2026-07-01 python python/scrape_posts.py natgeo   # date-bounded
@@ -52,6 +61,10 @@ node node/scrape-posts-pro.mjs redbull
 **Stories**, one dataset item per story, fixed 22 fields:
 
 `username`, `user_pk`, `full_name`, `is_verified`, `is_private`, `story_pk`, `taken_at`, `expiring_at`, `media_type`, `media_url`, `video_duration`, `is_paid_partnership`, `attribution_url`, `width`, `height`, `caption`, `link_urls`, `hashtags`, `mentions`, `music_title`, `music_artist`, `coauthors`
+
+**PRO stories**, one dataset item per story, fixed 37 fields: the 22 above, in the same shape, plus:
+
+`account_type`, `owner_website`, `owner_post_count`, `owner_category`, `reshared_post_shortcode`, `reshared_story_author`, `crossposted_to_facebook`, `sponsor_usernames`, `location`, `polls`, `sliders`, `countdowns`, `reaction_emojis`, `highlight_titles`, `ai_label`
 
 **Posts and reels**, one dataset item per post, fixed 24 fields (a carousel is one item with every slide nested under `media`):
 
@@ -87,10 +100,11 @@ If captions, likes, comments, views and dates are all you need, the standard [In
 Pay-per-event, no subscription:
 
 - **Stories:** $0.005 per run start, $0.002 per profile scanned, $0.0025 per story delivered. From $2.50 per 1,000 stories.
+- **PRO stories:** $0.005 per run start, $0.002 per profile scanned, $0.00375 per story delivered. From $3.75 per 1,000 stories.
 - **Posts and reels:** $0.005 per run start, $0.002 per profile scanned, $0.0019 per post delivered (a carousel is one post). From $1.90 per 1,000 posts.
 - **PRO posts and reels:** $0.005 per run start, $0.002 per profile scanned, $0.0029 per post delivered (a carousel is one post). From $2.90 per 1,000 posts. Optional partner enrichment is $0.0035 per enriched profile.
 
-Full details on each actor page ([stories](https://go.intropix.eu/stories/gh-examples-readme-5), [posts](https://go.intropix.eu/posts/gh-examples-readme-6), [PRO posts](https://go.intropix.eu/posts-pro/gh-examples-readme-7)).
+Full details on each actor page ([stories](https://go.intropix.eu/stories/gh-examples-readme-5), [PRO stories](https://go.intropix.eu/stories-pro/gh-examples-readme-12), [posts](https://go.intropix.eu/posts/gh-examples-readme-6), [PRO posts](https://go.intropix.eu/posts-pro/gh-examples-readme-7)).
 
 ## AI agent skills
 
@@ -102,7 +116,7 @@ npx skills add Intropix-team/instagram-scraper-skills
 
 ## No-code and other integrations
 
-The same actors run from the Apify API, n8n (the verified Apify node), Make, Zapier, and AI agents through Apify's MCP server. Actor ids for API use: `intropix~instagram-stories-scraper`, `intropix~instagram-posts-reels-scraper`, `intropix~instagram-posts-reels-scraper-pro`.
+The same actors run from the Apify API, n8n (the verified Apify node), Make, Zapier, and AI agents through Apify's MCP server. Actor ids for API use: `intropix~instagram-stories-scraper`, `intropix~instagram-stories-scraper-pro`, `intropix~instagram-posts-reels-scraper`, `intropix~instagram-posts-reels-scraper-pro`.
 
 ## Use responsibly
 
@@ -110,4 +124,4 @@ These actors read publicly visible content of business, creator and brand accoun
 
 ## Support
 
-Issues tab on the actor page ([stories](https://go.intropix.eu/stories/gh-examples-readme-8/issues), [posts](https://go.intropix.eu/posts/gh-examples-readme-9/issues), [PRO posts](https://go.intropix.eu/posts-pro/gh-examples-readme-10/issues)), or team.intropix@gmail.com.
+Issues tab on the actor page ([stories](https://go.intropix.eu/stories/gh-examples-readme-8/issues), [PRO stories](https://go.intropix.eu/stories-pro/gh-examples-readme-13/issues), [posts](https://go.intropix.eu/posts/gh-examples-readme-9/issues), [PRO posts](https://go.intropix.eu/posts-pro/gh-examples-readme-10/issues)), or team.intropix@gmail.com.
