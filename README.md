@@ -2,9 +2,9 @@
 
 Instagram scraper API examples in Python and Node for three Apify actors that turn public Instagram stories, posts and reels into structured JSON. No login, no cookies, no OAuth and no Instagram account of your own, including age-restricted (18+) brand accounts that anonymous viewers cannot see:
 
-- [Instagram Stories Scraper](https://apify.com/intropix/instagram-stories-scraper): active stories (they expire after 24 hours).
-- [Instagram Posts & Reels Scraper](https://apify.com/intropix/instagram-posts-reels-scraper): posts and reels with likes, comments, real reel view counts and date-range filtering.
-- [PRO Instagram Posts & Reels Scraper](https://apify.com/intropix/instagram-posts-reels-scraper-pro): everything in the standard scraper plus shares, reposts, music, location, tagged accounts, sponsor brands and the account's business profile details.
+- [Instagram Stories Scraper](https://go.intropix.eu/stories/gh-examples-readme-1): active stories (they expire after 24 hours).
+- [Instagram Posts & Reels Scraper](https://go.intropix.eu/posts/gh-examples-readme-2): posts and reels with likes, comments, real reel view counts and date-range filtering.
+- [PRO Instagram Posts & Reels Scraper](https://go.intropix.eu/posts-pro/gh-examples-readme-3): everything in the standard scraper plus shares, reposts, music, location, tagged accounts, sponsor brands and the account's business profile details.
 
 Every example needs an Apify API token: free account at [apify.com](https://apify.com), then Console > Settings > API & Integrations. On the Apify free plan you can test with up to 10 results per run and 40 results per day, shared across our Instagram actors, which is enough to run all of these.
 
@@ -80,7 +80,7 @@ Notes:
 - **Location:** `location_name`, `location_city`, `location_lat`, `location_lng`, `location_id`.
 - **Business profile:** `owner_account_type`, `owner_category`, `owner_website`, `owner_bio_links`, `owner_post_count`, and `owner_public_email`, `owner_public_phone`, `owner_city`, `owner_address` only where the profile shows them publicly.
 
-If captions, likes, comments, views and dates are all you need, the standard [Instagram Posts & Reels Scraper](https://apify.com/intropix/instagram-posts-reels-scraper) returns those at $1.90 per 1,000 posts. Its 24 fields are the first 24 of the PRO schema with the same names, and both take the same input, so code that reads only those fields works with either actor.
+If captions, likes, comments, views and dates are all you need, the standard [Instagram Posts & Reels Scraper](https://go.intropix.eu/posts/gh-examples-readme-4) returns those at $1.90 per 1,000 posts. Its 24 fields are the first 24 of the PRO schema with the same names, and both take the same input, so code that reads only those fields works with either actor.
 
 ## Pricing
 
@@ -90,7 +90,7 @@ Pay-per-event, no subscription:
 - **Posts and reels:** $0.005 per run start, $0.002 per profile scanned, $0.0019 per post delivered (a carousel is one post). From $1.90 per 1,000 posts.
 - **PRO posts and reels:** $0.005 per run start, $0.002 per profile scanned, $0.0029 per post delivered (a carousel is one post). From $2.90 per 1,000 posts. Optional partner enrichment is $0.0035 per enriched profile.
 
-Full details on each actor page ([stories](https://apify.com/intropix/instagram-stories-scraper), [posts](https://apify.com/intropix/instagram-posts-reels-scraper), [PRO posts](https://apify.com/intropix/instagram-posts-reels-scraper-pro)).
+Full details on each actor page ([stories](https://go.intropix.eu/stories/gh-examples-readme-5), [posts](https://go.intropix.eu/posts/gh-examples-readme-6), [PRO posts](https://go.intropix.eu/posts-pro/gh-examples-readme-7)).
 
 ## AI agent skills
 
@@ -110,4 +110,4 @@ These actors read publicly visible content of business, creator and brand accoun
 
 ## Support
 
-Issues tab on the actor page ([stories](https://apify.com/intropix/instagram-stories-scraper/issues), [posts](https://apify.com/intropix/instagram-posts-reels-scraper/issues), [PRO posts](https://apify.com/intropix/instagram-posts-reels-scraper-pro/issues)), or team.intropix@gmail.com.
+Issues tab on the actor page ([stories](https://go.intropix.eu/stories/gh-examples-readme-8/issues), [posts](https://go.intropix.eu/posts/gh-examples-readme-9/issues), [PRO posts](https://go.intropix.eu/posts-pro/gh-examples-readme-10/issues)), or team.intropix@gmail.com.
